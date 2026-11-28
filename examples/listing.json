@@ -1,0 +1,11 @@
+{
+  "name": "Nhà riêng 4 tầng tại Cầu Giấy",
+  "description": "Nhà trong ngõ, có ban công, gần trường học.",
+  "province_name": "Hà Nội",
+  "district_name": "Cầu Giấy",
+  "property_type_name": "Nhà",
+  "area": 50,
+  "floor_count": 4,
+  "bedroom_count": 3,
+  "bathroom_count": 3
+}
