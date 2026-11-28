@@ -1,36 +1,48 @@
-# 🏘️ Định giá bất động sản Việt Nam
+<div align="center">
 
-**CS114 · Máy học · Nhóm 8**
+# Định giá bất động sản Việt Nam
 
-Từ diện tích, vị trí và nội dung một tin đăng, có thể ước lượng giá rao bán sát đến đâu? Nhóm triển khai **hai phương pháp** và thử cả hai trong hai tình huống thực tế: định giá tin đăng ở tháng tiếp theo và định giá tại quận/huyện chưa gặp khi huấn luyện. Mỗi phương pháp trả về giá ước lượng bằng VND cùng khoảng dự đoán có độ phủ mục tiêu 90%. [Đề cương đồ án](docs/De_cuong_do_an_dinh_gia_bat_dong_san_Viet_Nam.docx)
+**Ước lượng giá rao bán từ đặc điểm bất động sản và nội dung tin đăng**
 
-[🧩 Định giá đa phương thức](methods/multimodal/) · [🌿 VietPrice](methods/vietprice/) · [📊 Bảng kết quả](#benchmark) · [🏠 Ví dụ dự đoán](#example) · [🚀 Cách chạy](#setup)
+Đồ án Máy học CS114 · Nhóm 8
 
-![Tỷ lệ dự đoán trong ±20% giá rao trên hai tập test. M4 và Stack đạt 53,3% và 59,9% ở A. M0 và Ensemble đạt 32,5% và 35,7% ở B.](docs/figures/benchmark-ab.png)
+[Đề cương](docs/De_cuong_do_an_dinh_gia_bat_dong_san_Viet_Nam.docx) · [Đa phương thức](methods/multimodal/) · [VietPrice](methods/vietprice/) · [Kết quả](#benchmark) · [Ví dụ dự đoán](#example) · [Chạy lại](#setup)
 
-## 🧭 Hai hướng phát triển của nhóm
+</div>
 
-| | 🧩 Định giá đa phương thức | 🌿 VietPrice |
-|---|---|---|
-| **Ý tưởng** | Kết hợp thông tin có cấu trúc với nội dung tin đăng. So sánh các cách biểu diễn văn bản bằng TF-IDF/SVD và PhoBERT, sau đó chọn mô hình theo validation. | Học đơn giá/m² hoặc phần dư so với mức giá tham chiếu. Phối hợp mô hình bảng và văn bản để khai thác đặc trưng địa bàn, loại nhà và diện tích. |
-| **Mô hình** | Họ M0–M5 gồm trung vị theo nhóm, Ridge và CatBoost với các tập đặc trưng khác nhau. M6 fine-tune là tùy chọn. | Ba biến thể **Ensemble**, **Stack** và **Hybrid**. Stack dùng dự đoán ngoài fold của Ridge để CatBoost học phần dư. Hybrid chọn một bộ trọng số chung trên validation A và B. |
-| **Đầu ra** | Giá, khoảng conformal, các tin tương tự và cờ kiểm tra khi giá rao nằm ngoài khoảng. Có demo Streamlit. | Giá và hai cận dự đoán bằng VND. Có lệnh suy luận từ JSON cho từng biến thể và từng kịch bản. |
-| **Mã và hướng dẫn** | [Mở phương pháp đa phương thức →](methods/multimodal/) | [Mở phương pháp VietPrice →](methods/vietprice/) |
+## Bài toán
 
-Hai thư mục dưới `methods/` chứa phần triển khai của từng hướng. VietPrice dùng chung bộ chuẩn hóa dữ liệu và các hàm đánh giá với phương pháp đa phương thức. Cấu hình, ví dụ đầu vào và kết quả benchmark nằm ở cấp dự án để có thể đối chiếu trực tiếp.
+Một căn nhà 50 m² ở Cầu Giấy có thể được rao với giá bao nhiêu? Nhóm dùng diện tích, vị trí, loại bất động sản và phần mô tả để ước lượng **giá rao bán** cùng khoảng dự đoán có độ phủ mục tiêu 90%. Các số tiền trong văn bản được che trước khi huấn luyện để mô hình phải suy ra giá từ những thông tin còn lại.
+
+Nhóm đánh giá hai tình huống: dự đoán cho tin đăng ở tháng tiếp theo (**A**) và dự đoán tại quận/huyện chưa xuất hiện trong tập huấn luyện (**B**). Ở ngưỡng sai số ±20%, VietPrice-Stack đạt kết quả cao nhất trong các mô hình thử ở A. Tại các địa bàn mới của B, VietPrice-Ensemble đạt tỷ lệ cao nhất.
+
+![Tỷ lệ tin có sai số tối đa 20%. Ở A, Stack đạt 59,9%. Ở B, Ensemble đạt 35,7%.](docs/figures/benchmark-ab.png)
+
+## Phương pháp
+
+| Hướng phát triển | Cách ước lượng giá |
+|---|---|
+| **Định giá đa phương thức** | So sánh trung vị theo nhóm, mô hình bảng và mô hình kết hợp văn bản với dữ liệu bảng. Văn bản được biểu diễn bằng TF-IDF/SVD hoặc PhoBERT. Trong họ M0–M5, mô hình dự đoán điểm được chọn theo sai số validation của từng kịch bản. [Mã nguồn và demo Streamlit](methods/multimodal/) |
+| **VietPrice** | Ensemble thử học tổng giá, đơn giá/m² và phần dư so với giá tham chiếu. Stack dùng Ridge dự đoán ngoài fold rồi cho CatBoost học phần sai số còn lại. Hybrid bổ sung mô hình văn bản và chọn một bộ trọng số chung trên validation A và B. [Mã nguồn và lệnh dự đoán JSON](methods/vietprice/) |
+
+Hai hướng dùng chung bước chuẩn hóa dữ liệu và các hàm đánh giá. Streamlit của phương pháp đa phương thức còn hiển thị tin tương tự và đánh dấu giá rao nằm ngoài khoảng dự đoán.
+
+## Dữ liệu và cách chia tập
+
+Từ **3.500.744 tin đăng** trong giai đoạn 06/2025–03/2026, nhóm lấy ngẫu nhiên 20% số dòng của mỗi shard, thu được 700.144 tin thô và 593.601 tin sạch. Trong mỗi kịch bản, hai phương pháp được chấm trên cùng ID tin đăng và cùng nhãn. [Dữ liệu nguồn](https://huggingface.co/datasets/tinixai/vietnam-real-estates) · [Cấu hình chia tập](configs/base.yaml) · [Định danh lượt chạy](benchmarks/provenance.json)
+
+| Kịch bản | Huấn luyện · 100.000 tin | Chọn mô hình · 25.000 tin | Hiệu chỉnh khoảng · 25.000 tin | Kiểm tra · 25.000 tin |
+|---|---|---|---|---|
+| A · Theo thời gian | 06–10/2025 | 11–12/2025 | 01–02/2026 | 03/2026 |
+| B · Theo địa bàn | Nhóm quận/huyện huấn luyện | Nhóm địa bàn riêng | Nhóm địa bàn riêng | Quận/huyện chưa gặp |
+
+Bên trong tập huấn luyện, VietPrice-Stack tạo 5 fold theo thời gian ở A và 5 fold theo nhóm quận/huyện ở B. Với phương pháp đa phương thức, **M4** (TF-IDF/SVD + CatBoost) có MAE_log validation thấp nhất ở A và **M0** (trung vị theo nhóm) có sai số thấp nhất ở B. **M4** được chọn để tạo khoảng dự đoán ở cả hai kịch bản. [Xếp hạng trên validation](benchmarks/repo_validation.csv)
 
 <a id="benchmark"></a>
 
-## 📊 Benchmark trên cùng tin đăng
+## Kết quả
 
-Bộ dữ liệu gồm **3.500.744 tin** từ 06/2025 đến 03/2026. Lượt benchmark lấy mẫu 20% từ mỗi shard, thu được 700.144 tin thô và 593.601 tin sạch. Trong mỗi kịch bản, hai phương pháp dùng cùng manifest và đối chiếu dự đoán theo cùng ID và nhãn giá rao. [Dữ liệu nguồn](https://huggingface.co/datasets/tinixai/vietnam-real-estates) · [Cấu hình chia tập](configs/base.yaml) · [Định danh lượt chạy](benchmarks/provenance.json)
-
-| Kịch bản | Train · 100.000 tin | Validation · 25.000 tin | Calibration · 25.000 tin | Test · 25.000 tin |
-|---|---|---|---|---|
-| 📅 **A · Theo thời gian** | 06–10/2025 | 11–12/2025 | 01–02/2026 | 03/2026 |
-| 📍 **B · Theo địa bàn** | Nhóm quận/huyện train | Nhóm địa bàn riêng | Nhóm địa bàn riêng | Quận/huyện chưa gặp |
-
-Với phương pháp đa phương thức, **M4** (TF-IDF/SVD + CatBoost) có MAE_log validation thấp nhất ở A. **M0** (trung vị theo nhóm) đạt thấp nhất ở B. M4 cung cấp khoảng dự đoán ở cả hai kịch bản. Với VietPrice-Stack, 5 fold trên tập train được chia theo thứ tự thời gian ở A và theo nhóm quận/huyện ở B. [Xếp hạng validation](benchmarks/repo_validation.csv)
+**MAE_log** là sai số tuyệt đối trung bình trên log tự nhiên của giá. **MdAPE** là trung vị sai số phần trăm tuyệt đối. Hai cột cuối cho biết tỷ lệ tin có dự đoán nằm trong ngưỡng sai số tương ứng so với giá rao.
 
 | Kịch bản | Phương pháp · mô hình | MAE_log ↓ | MdAPE ↓ | Trong ±10% ↑ | Trong ±20% ↑ |
 |---|---|---:|---:|---:|---:|
@@ -44,26 +56,28 @@ Với phương pháp đa phương thức, **M4** (TF-IDF/SVD + CatBoost) có MAE
 | B | VietPrice · Stack | 0,407381 | 29,80% | 16,228% | 32,980% |
 | B | VietPrice · Hybrid | 0,423616 | 31,38% | 14,960% | 30,744% |
 
-**Cách đọc.** MAE_log là sai số tuyệt đối trung bình trên log tự nhiên của giá. MdAPE là trung vị sai số phần trăm tuyệt đối. Cột ±20% đếm tỷ lệ tin được định giá lệch tối đa 20% so với giá rao. Ở A, Stack có MAE_log thấp hơn M4 **12,15%** và đưa thêm **6,572 điểm phần trăm** số tin vào ngưỡng ±20%. Ở B, MAE_log của Stack thấp hơn M0 **19,88%**, còn Ensemble có kết quả tốt nhất trong bảng. [Chỉ số đầy đủ và khoảng tin cậy bootstrap theo quận/huyện](benchmarks/benchmark.csv)
+Trên tập test tháng 03/2026, Stack giảm **12,15% MAE_log** so với M4 và tăng tỷ lệ dự đoán trong ±20% thêm **6,572 điểm phần trăm**. Trên tập quận/huyện mới, Stack giảm **19,88% MAE_log** so với M0, nhưng mức tăng trong ngưỡng ±20% chỉ là **0,516 điểm phần trăm**. Ensemble cho MAE_log thấp nhất ở kịch bản này. [Toàn bộ chỉ số và khoảng tin cậy bootstrap theo quận/huyện](benchmarks/benchmark.csv) · [Thí nghiệm đặc trưng và mục tiêu học](benchmarks/earlier_variants.csv)
 
-**Độ phủ.** Khoảng dự đoán của M4 chứa giá rao thực tế của **89,49%** số tin test ở A và **85,39%** ở B. Độ phủ của Stack tương ứng là **90,22%** và **87,10%**. Ở B, Ensemble đạt **90,72%** với khoảng rộng hơn Stack. [Độ rộng, độ phủ và interval score](benchmarks/interval_benchmark.csv) · [Thí nghiệm đặc trưng và mục tiêu học](benchmarks/earlier_variants.csv)
+### Độ phủ của khoảng dự đoán
+
+Với mục tiêu 90%, khoảng của M4 chứa giá rao của **89,49%** số tin test ở A và **85,39%** ở B. Độ phủ của Stack tương ứng là **90,22%** và **87,10%**. Tại các địa bàn mới, Ensemble đạt **90,72%** với khoảng rộng hơn Stack. [Độ phủ, độ rộng và interval score](benchmarks/interval_benchmark.csv)
 
 <a id="example"></a>
 
-## 🏠 Một tin đăng, hai kết quả
+## Dự đoán trên cùng một tin đăng
 
-Cùng một tin minh họa ở **Cầu Giấy, Hà Nội** với diện tích **50 m²**, **4 tầng**, **3 phòng ngủ**. Bảng dưới là kết quả chạy trực tiếp qua hai checkpoint của kịch bản A, làm tròn theo tỷ đồng. [Xem JSON đầu vào](examples/listing.json)
+Căn nhà minh họa ở Cầu Giấy, Hà Nội có diện tích **50 m²**, **4 tầng** và **3 phòng ngủ**. Bảng dưới ghi kết quả khi đưa cùng tệp JSON qua hai checkpoint của kịch bản A. [Tin đăng minh họa](examples/listing.json)
 
 | Phương pháp · mô hình | Giá rao ước lượng | Khoảng dự đoán |
 |---|---:|---:|
-| Đa phương thức · M4 | **9,52 tỷ** | 5,02–16,80 tỷ |
-| VietPrice · Stack | **10,01 tỷ** | 6,11–15,36 tỷ |
+| Đa phương thức · M4 | 9,52 tỷ đồng | 5,02–16,80 tỷ đồng |
+| VietPrice · Stack | 10,01 tỷ đồng | 6,11–15,36 tỷ đồng |
 
 <a id="setup"></a>
 
-## 🚀 Chạy trên ổ dự án
+## Chạy lại
 
-Từ thư mục gốc của repo, kích hoạt môi trường dùng chung. Ví dụ dưới dùng cấu trúc `CS114/env/`, `CS114/runs/` và `CS114/CS114-Nhom-8/`. Trên server, các đường dẫn này trỏ tới ổ dự án được gắn vào máy chạy. [Các phiên bản thư viện đã kiểm thử](requirements-tested.txt)
+Chạy từ thư mục gốc của repo với cấu trúc `CS114/env/`, `CS114/runs/` và `CS114/CS114-Nhom-8/`. Khi dùng server, các đường dẫn này trỏ tới ổ dự án được gắn vào máy chạy. [Phiên bản thư viện đã kiểm thử](requirements-tested.txt)
 
 ```bash
 export PROJECT="$(cd .. && pwd)"

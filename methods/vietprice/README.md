@@ -1,4 +1,4 @@
-# 🌿 VietPrice
+# VietPrice
 
 VietPrice kết hợp mô hình đơn giá, đặc trưng địa bàn và nội dung tin đăng. Ba biến thể lần lượt khảo sát phối hợp nhiều seed (Ensemble), học phần dư bằng dự đoán ngoài fold (Stack), và chọn trọng số chung cho hai kịch bản (Hybrid). [Kết quả và ví dụ của cả hai phương pháp](../../README.md#benchmark)
 

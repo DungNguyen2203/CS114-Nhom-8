@@ -1,4 +1,4 @@
-# 🧩 Định giá đa phương thức
+# Định giá đa phương thức
 
 Hướng phát triển của Nhóm 8 kết hợp dữ liệu bảng và văn bản tiếng Việt để ước lượng giá rao, xây dựng khoảng dự đoán conformal và tìm các tin cần xem xét. Giá trong văn bản được che trước khi trích xuất đặc trưng. [Tổng quan và benchmark của hai phương pháp](../../README.md#benchmark)
 
