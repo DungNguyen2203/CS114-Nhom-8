@@ -1,0 +1,7 @@
+{
+  "repo_commit": "08cdd64ccfdb51b37434053a9ec393e3830708a3",
+  "run_id": "ce78b517a1fd40b2aa4a3f984374b4a2",
+  "prepare_id": "75d4a7e9fc26473fa1320373b6977a55",
+  "bundle_model": "M4",
+  "test_id_and_label_checks": "verified for all three improved systems in A and B"
+}
