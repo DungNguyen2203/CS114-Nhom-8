@@ -6,6 +6,11 @@
 
 Đồ án Máy học CS114 · Nhóm 8
 
+[![Dataset: vietnam-real-estates](docs/badges/dataset.svg)](https://huggingface.co/datasets/tinixai/vietnam-real-estates)
+[![NLP: TF-IDF và PhoBERT](docs/badges/nlp.svg)](methods/multimodal/src/features/)
+[![Stacking: Ridge và CatBoost](docs/badges/stacking.svg)](methods/vietprice/stack/train.py)
+[![Prediction intervals: conformal](docs/badges/intervals.svg)](methods/multimodal/src/eval/conformal.py)
+
 [Đề cương](docs/De_cuong_do_an_dinh_gia_bat_dong_san_Viet_Nam.docx) · [Đa phương thức](methods/multimodal/) · [VietPrice](methods/vietprice/) · [Kết quả](#benchmark) · [Ví dụ dự đoán](#example) · [Chạy lại](#setup)
 
 </div>
