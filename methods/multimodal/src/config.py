@@ -27,7 +27,7 @@ def load_config(config_path: str | Path) -> dict[str, Any]:
     """Load a YAML configuration file, resolving any single-level `inherits` base file."""
     path = Path(config_path)
     if not path.is_absolute():
-        repo_root = Path(__file__).resolve().parent.parent
+        repo_root = Path(__file__).resolve().parents[3]
         candidate = repo_root / path
         if candidate.exists():
             path = candidate
@@ -48,7 +48,7 @@ def resolve_project_paths(cfg: dict[str, Any], root: Path | None = None) -> dict
         base_root = Path(root)
     else:
         env_root = os.environ.get("VN_RE_PROJECT_ROOT")
-        base_root = Path(env_root) if env_root else Path(__file__).resolve().parent.parent
+        base_root = Path(env_root) if env_root else Path(__file__).resolve().parents[3]
 
     paths_cfg = cfg.get("paths", {})
     resolved = {

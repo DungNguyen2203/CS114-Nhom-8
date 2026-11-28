@@ -190,7 +190,7 @@ class ValuationInferenceService:
         else:
             aliases_path = Path(self.meta["aliases_path"])
             if not aliases_path.exists():
-                aliases_path = Path(__file__).resolve().parent.parent / "configs" / "location_aliases_v1.yaml"
+                aliases_path = Path(__file__).resolve().parents[3] / "configs" / "location_aliases_v1.yaml"
         self.loc_norm = LocationNormalizer(aliases_path)
         self.train_comps = pd.read_parquet(self.bundle_dir / "train_comps.parquet")
 

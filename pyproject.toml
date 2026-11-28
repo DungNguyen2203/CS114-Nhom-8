@@ -34,11 +34,11 @@ dev = [
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["src*", "app*"]
+include = ["src*", "app*", "methods*", "extensions*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
 
 [tool.setuptools.package-data]
-"src.data" = ["dataset_lock.json"]
+"methods.multimodal.src.data" = ["dataset_lock.json"]
