@@ -11,6 +11,8 @@
 [![Stacking: Ridge và CatBoost](docs/badges/stacking.svg)](methods/vietprice/stack/train.py)
 [![Prediction intervals: conformal](docs/badges/intervals.svg)](methods/multimodal/src/eval/conformal.py)
 
+**[Mở web demo định giá bất động sản](https://ff96-42-116-6-46.ngrok-free.app/)**
+
 [Đề cương](docs/De_cuong_do_an_dinh_gia_bat_dong_san_Viet_Nam.docx) · [Đa phương thức](methods/multimodal/) · [VietPrice](methods/vietprice/) · [Kết quả](#benchmark) · [Ví dụ dự đoán](#example) · [Chạy lại](#setup)
 
 </div>
