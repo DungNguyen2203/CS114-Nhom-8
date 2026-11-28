@@ -10,24 +10,49 @@ python -m extensions.vietprice.ensemble.prepare
 
 Bước này tải 10 shard theo revision đã khóa vào `$VIETPRICE_RUNS/source/raw/`, kiểm tra SHA-256, rồi chọn ngẫu nhiên không hoàn lại `floor(n/5)` dòng của từng shard với seed `42 + chỉ số shard`. Các chỉ số dòng nguồn được lưu cạnh mẫu Parquet. Pipeline chuẩn bị dữ liệu của repo tạo hai manifest A/B tại `improved-01/data/processed/splits/`. [Khóa dữ liệu](../../src/data/dataset_lock.json) · [Mã lấy mẫu](ensemble/prepare.py)
 
-## 2. Huấn luyện các mô hình mở rộng
+## 2. Huấn luyện theo phương pháp
+
+Các lệnh dưới dùng hai manifest từ bước 1. Mỗi phương pháp ghi checkpoint ở thư mục riêng cho A và B.
+
+### Ensemble trung gian
+
+Chạy thí nghiệm trên các biến thể M4, sau đó chọn trọng số phối hợp trên validation và hiệu chỉnh khoảng dự đoán. Khi chỉ cần Ensemble, có thể chuyển thẳng sang bước suy luận. [Mã Ensemble](ensemble/)
 
 ```bash
 set -e
 for scenario in A B; do
     python -m extensions.vietprice.ensemble.experiment "$scenario"
     python -m extensions.vietprice.ensemble.finalize "$scenario"
+done
+```
+
+### VietPrice-Stack
+
+Sau khi có checkpoint Ensemble, huấn luyện tầng Ridge và CatBoost bằng dự đoán ngoài fold của từng kịch bản. [Mã Stack](stack/)
+
+```bash
+set -e
+for scenario in A B; do
     python -m extensions.vietprice.stack.train "$scenario"
+done
+```
+
+### VietPrice-Hybrid
+
+Dùng checkpoint và kết quả ngoài fold của Stack. Hoàn thành bước `fit` ở cả A và B trước khi chọn một bộ trọng số chung rồi đánh giá trên từng tập test. [Mã Hybrid](hybrid/)
+
+```bash
+set -e
+for scenario in A B; do
     python -m extensions.vietprice.hybrid.run fit "$scenario"
 done
 python -m extensions.vietprice.hybrid.run select
 for scenario in A B; do
     python -m extensions.vietprice.hybrid.run eval "$scenario"
 done
-python -m extensions.vietprice.ensemble.compare_variants
 ```
 
-Mỗi kịch bản có bộ checkpoint riêng. Stack sử dụng bộ tiền xử lý và mô hình của Ensemble. Hybrid sử dụng thêm các mô hình và kết quả ngoài fold của Stack. Vì Hybrid chọn một bộ trọng số chung, cần hoàn thành bước `fit` ở cả A và B trước `select`. Các bước CatBoost/Ridge của phần mở rộng chạy bằng CPU. Bước trích xuất PhoBERT của pipeline gốc có thể dùng GPU.
+Các bước CatBoost/Ridge của ba phương pháp chạy bằng CPU. Bước trích xuất PhoBERT của pipeline gốc có thể dùng GPU.
 
 | Thư mục dưới `VIETPRICE_RUNS` | Nội dung |
 |---|---|
@@ -39,6 +64,7 @@ Mỗi kịch bản có bộ checkpoint riêng. Stack sử dụng bộ tiền x�
 ## 3. Suy luận và kiểm tra checkpoint
 
 ```bash
+python -m extensions.vietprice.ensemble.predict A examples/listing.json
 python -m extensions.vietprice.stack.estimate A examples/listing.json
 python -m extensions.vietprice.hybrid.hybrid B examples/listing.json
 
@@ -65,6 +91,7 @@ for stage in extract_embeddings train_eval build_reports; do
     VN_RE_PROJECT_ROOT="$baseline" python -m "src.pipelines.$stage" \
         --config "$baseline/configs/run.yaml"
 done
+python -m extensions.vietprice.ensemble.compare_variants
 python -m extensions.vietprice.benchmark
 ```
 

@@ -10,10 +10,10 @@
 
 | Hệ thống | Cách dự đoán |
 |---|---|
-| Pipeline gốc | So sánh trung vị giá theo nhóm (M0), CatBoost trên dữ liệu bảng, TF-IDF và PhoBERT. M4 ghép đặc trưng bảng với TF-IDF giảm chiều bằng SVD rồi học CatBoost. Pipeline chọn mô hình theo MAE_log trên validation cho từng kịch bản. |
-| Ensemble trung gian | Thử dự đoán tổng giá, đơn giá/m² và phần dư so với M0. Thêm mật độ phòng, tỷ lệ mặt tiền/chiều sâu, tương tác vị trí × loại nhà và tín hiệu nội thất trong văn bản. Kết hợp dự đoán từ nhiều seed với Ridge theo trọng số chọn trên validation. |
-| **VietPrice-Stack** | Ridge dự đoán log đơn giá từ n-gram, tiêu đề và đặc trưng vị trí. Dự đoán ngoài fold của Ridge giúp CatBoost học phần sai số còn lại với hai hàm mất mát MAE và RMSE. Hệ thống phối hợp các dự đoán này với ensemble trung gian. |
-| VietPrice-Hybrid | Bổ sung mô hình văn bản theo từ và ký tự, điều chỉnh dự đoán theo số mẫu huấn luyện của quận/huyện. Một bộ trọng số được chọn chung trên hai tập validation A và B. |
+| [Pipeline gốc](src/pipelines/) | So sánh trung vị giá theo nhóm (M0), CatBoost trên dữ liệu bảng, TF-IDF và PhoBERT. M4 ghép đặc trưng bảng với TF-IDF giảm chiều bằng SVD rồi học CatBoost. Pipeline chọn mô hình theo MAE_log trên validation cho từng kịch bản. |
+| [Ensemble trung gian](extensions/vietprice/ensemble/) | Thử dự đoán tổng giá, đơn giá/m² và phần dư so với M0. Thêm mật độ phòng, tỷ lệ mặt tiền/chiều sâu, tương tác vị trí × loại nhà và tín hiệu nội thất trong văn bản. Kết hợp dự đoán từ nhiều seed với Ridge theo trọng số chọn trên validation. |
+| [**VietPrice-Stack**](extensions/vietprice/stack/) | Ridge dự đoán log đơn giá từ n-gram, tiêu đề và đặc trưng vị trí. Dự đoán ngoài fold của Ridge giúp CatBoost học phần sai số còn lại với hai hàm mất mát MAE và RMSE. Hệ thống phối hợp các dự đoán này với ensemble trung gian. |
+| [VietPrice-Hybrid](extensions/vietprice/hybrid/) | Bổ sung mô hình văn bản theo từ và ký tự, điều chỉnh dự đoán theo số mẫu huấn luyện của quận/huyện. Một bộ trọng số được chọn chung trên hai tập validation A và B. |
 
 ```mermaid
 flowchart LR
